@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Reflex VPN — безопасность, скорость и конфиденциальность нового поколения.">
+<title>Reflex VPN</title>
+<style>
+:root{
+--bg:#fff;--bg2:#f5f5f7;--text:#1d1d1f;--blue:#0071E3;
+--radius:28px;--shadow:0 20px 60px rgba(0,0,0,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden}
+section{padding:120px 8%}
+.hero{
+min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;
+background:radial-gradient(circle at top left,#dcecff,transparent 40%),#fff;
+}
+.hero h1{font-size:clamp(60px,8vw,110px);line-height:.95}
+.hero p{font-size:1.3rem;color:#555;margin:24px 0 40px}
+.btns{display:flex;gap:16px}
+.btn{
+padding:16px 28px;border-radius:999px;border:none;cursor:pointer;
+transition:.35s;font-weight:600
+}
+.primary{background:var(--blue);color:#fff}
+.secondary{background:#fff;box-shadow:var(--shadow)}
+.btn:hover{transform:translateY(-3px)}
+.globe{
+width:520px;height:520px;border-radius:50%;
+background:radial-gradient(circle,#5aa7ff,#0058b8);
+position:relative;margin:auto;box-shadow:0 0 100px rgba(0,113,227,.35)
+}
+.dot{position:absolute;width:10px;height:10px;background:#fff;border-radius:50%;box-shadow:0 0 20px #fff}
+.line{position:absolute;height:2px;background:rgba(255,255,255,.6);transform-origin:left center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px}
+.card{
+background:rgba(255,255,255,.6);backdrop-filter:blur(16px);
+padding:34px;border-radius:var(--radius);box-shadow:var(--shadow);
+transition:.4s
+}
+.card:hover{transform:translateY(-10px)}
+.world{
+height:500px;border-radius:var(--radius);
+background:linear-gradient(135deg,#eef5ff,#fff);
+position:relative;overflow:hidden
+}
+.world .p{
+position:absolute;width:14px;height:14px;border-radius:50%;
+background:var(--blue);box-shadow:0 0 25px var(--blue);
+animation:pulse 2s infinite
+}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;text-align:center}
+.num{font-size:3rem;font-weight:700;color:var(--blue)}
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
+.plan{padding:40px;border-radius:var(--radius);box-shadow:var(--shadow);transition:.35s;background:#fff}
+.plan.popular{border:2px solid var(--blue);transform:scale(1.04)}
+.plan:hover{transform:translateY(-8px)}
+.reviews{display:flex;gap:24px;overflow:auto;padding-bottom:10px}
+.review{min-width:350px;padding:28px;border-radius:var(--radius);background:var(--bg2)}
+.faq-item{margin-bottom:16px;border-radius:20px;background:var(--bg2);overflow:hidden}
+.q{padding:22px;cursor:pointer;font-weight:600}
+.a{max-height:0;overflow:hidden;transition:.4s;padding:0 22px}
+footer{padding:60px 8%;background:var(--bg2)}
+.reveal{opacity:0;transform:translateY(30px);transition:.8s}
+.reveal.show{opacity:1;transform:none}
+@keyframes pulse{50%{transform:scale(1.4)}}
+@media(max-width:900px){
+.hero{grid-template-columns:1fr;text-align:center}
+.globe{width:320px;height:320px}
+.stats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<div>
+<h1>Reflex VPN</h1>
+<p>Безопасность, скорость и конфиденциальность нового поколения.</p>
+<div class="btns">
+<button class="btn primary">Скачать</button>
+<button class="btn secondary">Начать бесплатно</button>
+</div>
+</div>
+<div class="globe" id="globe"></div>
+</section>
+
+<section class="reveal">
+<h2>Преимущества</h2><br>
+<div class="cards">
+<div class="card"><h3>🚀 Сверхвысокая скорость</h3><p>Сервера в более чем 100 странах.</p></div>
+<div class="card"><h3>🔒 Абсолютная защита</h3><p>Шифрование военного уровня AES‑256.</p></div>
+<div class="card"><h3>🌎 Свобода интернета</h3><p>Обход ограничений без потери скорости.</p></div>
+</div>
+</section>
+
+<section class="reveal">
+<h2>Глобальная сеть серверов</h2><br>
+<div class="world" id="world"></div>
+</section>
+
+<section class="reveal">
+<div class="stats">
+<div><div class="num" data-target="150">0</div><p>Стран</p></div>
+<div><div class="num" data-target="10">0</div><p>Млн пользователей</p></div>
+<div><div class="num" data-target="99">0</div><p>Uptime %</p></div>
+<div><div class="num" data-target="5000">0</div><p>Серверов</p></div>
+</div>
+</section>
+
+<section class="reveal">
+<h2>Тарифы</h2><br>
+<div class="pricing">
+<div class="plan"><h3>Basic</h3><h1>$4.99</h1><p>/месяц</p></div>
+<div class="plan popular"><h3>Pro</h3><h1>$8.99</h1><p>/месяц</p></div>
+<div class="plan"><h3>Ultimate</h3><h1>$12.99</h1><p>/месяц</p></div>
+</div>
+</section>
+
+<section class="reveal">
+<h2>Отзывы</h2><br>
+<div class="reviews">
+<div class="review">★★★★★<br><b>Алексей</b><p>Лучший VPN из тех, что я использовал.</p></div>
+<div class="review">★★★★★<br><b>Мария</b><p>Очень быстрый и красивый интерфейс.</p></div>
+<div class="review">★★★★★<br><b>Дмитрий</b><p>Отличная стабильность соединения.</p></div>
+</div>
+</section>
+
+<section class="reveal">
+<h2>FAQ</h2><br>
+<div class="faq-item"><div class="q">Насколько безопасен Reflex VPN?</div><div class="a"><p>Используется AES‑256 и современные протоколы.</p></div></div>
+<div class="faq-item"><div class="q">Есть ли бесплатный тариф?</div><div class="a"><p>Да, доступен пробный период.</p></div></div>
+<div class="faq-item"><div class="q">Какие устройства поддерживаются?</div><div class="a"><p>Windows, macOS, iOS, Android и Linux.</p></div></div>
+<div class="faq-item"><div class="q">Храните ли вы логи?</div><div class="a"><p>Политика No‑Logs.</p></div></div>
+</section>
+
+<footer>
+<h2>Reflex VPN</h2>
+<p>Privacy Policy • Terms of Service • Contact</p>
+<p>X • Telegram • Discord</p>
+</footer>
+
+<script>
+const globe=document.getElementById('globe');
+for(let i=0;i<12;i++){
+ let d=document.createElement('div');
+ d.className='dot';
+ d.style.left=Math.random()*90+'%';
+ d.style.top=Math.random()*90+'%';
+ globe.appendChild(d);
+}
+
+const world=document.getElementById('world');
+for(let i=0;i<18;i++){
+ let p=document.createElement('div');
+ p.className='p';
+ p.style.left=Math.random()*95+'%';
+ p.style.top=Math.random()*90+'%';
+ world.appendChild(p);
+}
+
+new IntersectionObserver(entries=>{
+ entries.forEach(e=>{
+  if(e.isIntersecting)e.target.classList.add('show');
+ });
+},{threshold:.15}).observe(document.body);
+
+document.querySelectorAll('.reveal').forEach(el=>{
+ new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')});
+ }).observe(el);
+});
+
+const nums=document.querySelectorAll('.num');
+const counterObs=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(!entry.isIntersecting)return;
+  let el=entry.target,target=+el.dataset.target,c=0;
+  let step=Math.max(1,target/80);
+  let t=setInterval(()=>{
+   c+=step;
+   if(c>=target){c=target;clearInterval(t)}
+   el.textContent=Math.floor(c);
+  },20);
+  counterObs.unobserve(el);
+ });
+});
+nums.forEach(n=>counterObs.observe(n));
+
+document.querySelectorAll('.q').forEach(q=>{
+ q.onclick=()=>{
+  let a=q.nextElementSibling;
+  a.style.maxHeight=a.style.maxHeight?null:a.scrollHeight+'px';
+  a.style.padding='0 22px 22px';
+ }
+});
+
+window.addEventListener('scroll',()=>{
+ document.querySelector('.globe').style.transform=`translateY(${window.scrollY*0.08}px)`;
+});
+</script>
+</body>
+</html>
